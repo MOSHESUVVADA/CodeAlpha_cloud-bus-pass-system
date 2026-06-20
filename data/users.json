@@ -1,0 +1,22 @@
+[
+  {
+    "id": "u1",
+    "name": "System Administrator",
+    "email": "admin@cloudbus.com",
+    "password": "admin123",
+    "phone": "9876543210",
+    "role": "admin",
+    "status": "active",
+    "joinedDate": "2026-01-15"
+  },
+  {
+    "id": "u2",
+    "name": "Jane Doe",
+    "email": "user@cloudbus.com",
+    "password": "user123",
+    "phone": "9876543211",
+    "role": "user",
+    "status": "active",
+    "joinedDate": "2026-02-20"
+  }
+]

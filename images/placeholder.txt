@@ -1,0 +1,1 @@
+# Images folder. The project uses vector SVGs inline for high performance and visual fidelity. Place custom raster images here if needed.

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "PASS-2026-0601-0001",
+    "userId": "u2",
+    "routeId": "ap-r1",
+    "passType": "Monthly",
+    "startDate": "2026-06-01",
+    "endDate": "2026-06-30",
+    "fare": 2880.00,
+    "status": "active",
+    "bookedAt": "2026-06-01T08:30:00.000Z"
+  }
+]

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudBus - Book Bus Pass</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Dynamic Header loaded via app.js -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo-link">CloudBus</a>
+      <ul class="nav-links">
+        <li class="nav-item"><a href="index.html">Home</a></li>
+        <li class="nav-item active"><a href="booking.html">Book Pass</a></li>
+        <li class="nav-item"><a href="mypasses.html">My Passes</a></li>
+        <li class="nav-item"><a href="#" id="btnLogout" class="btn-nav">Sign Out</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <h2 class="section-title">Book Online Bus Pass</h2>
+
+    <div class="booking-layout">
+      <!-- Form Panel -->
+      <div class="glass-panel">
+        <div id="alertContainer"></div>
+
+        <form id="bookingForm" novalidate>
+          <div class="form-group" style="position: relative;">
+            <label for="routeSearch">Search Transit Route</label>
+            <input type="text" id="routeSearch" placeholder="🔍 Type city, district, or route code..." autocomplete="off">
+            <div id="routeSuggestions" class="route-suggestions-dropdown"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="routeSelect">Transit Route (Source ➔ Destination)</label>
+            <select id="routeSelect" required>
+              <option value="">-- Select Route --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="passTypeSelect">Pass Duration (Type)</label>
+            <select id="passTypeSelect" required>
+              <option value="Daily">Daily Pass (Standard Fare)</option>
+              <option value="Weekly">Weekly Pass (10% Discount)</option>
+              <option value="Monthly" selected>Monthly Pass (20% Discount)</option>
+              <option value="Quarterly">Quarterly Pass (30% Discount)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="startDate">Activation Date</label>
+            <input type="date" id="startDate" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="age">Passenger Age</label>
+              <input type="number" id="age" min="5" max="110" placeholder="e.g. 28" required>
+            </div>
+            <div class="form-group">
+              <label for="gender">Passenger Gender</label>
+              <select id="gender" required>
+                <option value="">-- Choose Gender --</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="mobile">Mobile Number</label>
+            <div style="display: flex; gap: 0.5rem;">
+              <input type="tel" id="mobile" placeholder="e.g. 9876543210" pattern="[0-9]{10}" required style="flex: 1;">
+              <button type="button" id="btnSendOTP" class="btn btn-secondary" style="white-space: nowrap; padding: 0.5rem 1rem;">Send OTP</button>
+            </div>
+          </div>
+
+          <div class="form-group" id="otpSection" style="display: none;">
+            <label for="otp">Enter 6-Digit OTP</label>
+            <div style="display: flex; gap: 0.5rem;">
+              <input type="text" id="otp" placeholder="Enter OTP code" maxlength="6" style="flex: 1;">
+              <button type="button" id="btnVerifyOTP" class="btn btn-secondary" style="white-space: nowrap; padding: 0.5rem 1rem;">Verify</button>
+            </div>
+            <small style="color: var(--text-secondary); margin-top: 0.25rem; display: block;" id="otpHint"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="insurance">Optional Travel Insurance</label>
+            <select id="insurance">
+              <option value="none">No Travel Insurance (₹0.00)</option>
+              <option value="basic">Basic Travel Insurance (₹10.00 / Day)</option>
+              <option value="comprehensive">Comprehensive Premium Insurance (₹25.00 / Day)</option>
+            </select>
+          </div>
+
+          <button type="submit" id="btnSubmitBooking" class="btn btn-primary btn-block" style="margin-top: 1.5rem;" disabled>Verify Mobile to Unlock Booking</button>
+        </form>
+      </div>
+
+      <!-- Live Summary Panel -->
+      <div class="glass-panel booking-summary-panel">
+        <h3 class="booking-summary-title">Fare Summary</h3>
+        
+        <div class="summary-detail-row">
+          <span class="summary-label">Route Selected</span>
+          <span class="summary-value" id="summaryRouteName">Not Selected</span>
+        </div>
+
+        <div class="summary-detail-row">
+          <span class="summary-label">Base Transit Fare</span>
+          <span class="summary-value" id="summaryBaseFare">₹0.00</span>
+        </div>
+
+        <div class="summary-detail-row">
+          <span class="summary-label">Travel Insurance</span>
+          <span class="summary-value" id="summaryInsuranceFare">₹0.00</span>
+        </div>
+        
+        <div class="summary-detail-row">
+          <span class="summary-label">Pass Duration</span>
+          <span class="summary-value" id="summaryPassType">Monthly</span>
+        </div>
+
+        <div class="summary-detail-row">
+          <span class="summary-label">Validity Period</span>
+          <span class="summary-value" id="summaryValidity">N/A</span>
+        </div>
+
+        <div style="border-top: 1px dashed var(--glass-border); margin: 1.5rem 0; padding-top: 1.5rem;" class="summary-detail-row">
+          <span class="summary-label" style="font-size: 1.1rem; font-weight: 600;">Calculated Fare</span>
+          <span class="summary-value fare-highlight" id="summaryFare">₹0.00</span>
+        </div>
+
+        <div class="info-tip">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zm-1 9a1 1 0 00-1 1v4a1 1 0 102 0v-4a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+          <span>Volume discounts apply: Weekly (10%), Monthly (20%), and Quarterly (30%). Duplicate bookings are automatically prevented.</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Payment Gateway Modal -->
+  <div id="paymentModal" class="payment-modal-overlay" style="display: none;">
+    <div class="payment-modal-content glass-panel">
+      <div class="payment-modal-header">
+        <h3>Secure Payment Gateway</h3>
+        <button id="btnCancelPayment" class="btn-close-modal" aria-label="Cancel Payment">&times;</button>
+      </div>
+
+      <div class="payment-modal-body">
+        <div class="payment-summary-block">
+          <div>
+            <span class="payment-summary-label">Amount Payable:</span>
+            <span class="payment-summary-value" id="paymentAmount">₹0.00</span>
+          </div>
+          <div>
+            <span class="payment-summary-label">Route:</span>
+            <span class="payment-summary-value" id="paymentRoute">N/A</span>
+          </div>
+        </div>
+
+        <div class="payment-tabs-layout">
+          <!-- Payment Method Selector -->
+          <div class="payment-methods-list">
+            <button type="button" class="payment-method-tab active" data-method="phonepe">
+              <span class="payment-method-icon">🟣</span> PhonePe
+            </button>
+            <button type="button" class="payment-method-tab" data-method="gpay">
+              <span class="payment-method-icon">🔵</span> Google Pay
+            </button>
+            <button type="button" class="payment-method-tab" data-method="paytm">
+              <span class="payment-method-icon">🔷</span> Paytm
+            </button>
+            <button type="button" class="payment-method-tab" data-method="creditcard">
+              <span class="payment-method-icon">💳</span> Credit Card
+            </button>
+            <button type="button" class="payment-method-tab" data-method="debitcard">
+              <span class="payment-method-icon">💳</span> Debit Card
+            </button>
+          </div>
+
+          <!-- Payment Form Views -->
+          <div class="payment-form-views">
+            <!-- UPI Form (PhonePe/GPay/Paytm) -->
+            <div id="upiFormView" class="payment-view active">
+              <p class="payment-view-instruction">Scan the QR code or enter your UPI ID to pay securely.</p>
+              
+              <!-- Mock QR Code -->
+              <div class="mock-qr-container">
+                <div class="qr-placeholder">
+                  <!-- Custom SVG representation of a QR code -->
+                  <svg viewBox="0 0 100 100" width="120" height="120" style="background: white; padding: 5px; border-radius: 8px;">
+                    <rect x="0" y="0" width="25" height="25" fill="#0f172a" />
+                    <rect x="5" y="5" width="15" height="15" fill="white" />
+                    <rect x="8" y="8" width="9" height="9" fill="#0f172a" />
+                    
+                    <rect x="75" y="0" width="25" height="25" fill="#0f172a" />
+                    <rect x="80" y="5" width="15" height="15" fill="white" />
+                    <rect x="83" y="8" width="9" height="9" fill="#0f172a" />
+                    
+                    <rect x="0" y="75" width="25" height="25" fill="#0f172a" />
+                    <rect x="5" y="80" width="15" height="15" fill="white" />
+                    <rect x="8" y="83" width="9" height="9" fill="#0f172a" />
+
+                    <!-- QR Noise -->
+                    <rect x="35" y="5" width="10" height="10" fill="#0f172a"/>
+                    <rect x="50" y="15" width="15" height="5" fill="#0f172a"/>
+                    <rect x="40" y="30" width="25" height="25" fill="#0f172a"/>
+                    <rect x="70" y="45" width="15" height="15" fill="#0f172a"/>
+                    <rect x="15" y="40" width="10" height="15" fill="#0f172a"/>
+                    <rect x="35" y="70" width="30" height="10" fill="#0f172a"/>
+                    <rect x="80" y="80" width="10" height="10" fill="#0f172a"/>
+                  </svg>
+                </div>
+                <span class="qr-tag">Scan with your UPI App</span>
+              </div>
+
+              <div class="form-group" style="margin-top: 1rem;">
+                <label for="upiId">Or Enter UPI ID</label>
+                <input type="text" id="upiId" placeholder="username@ybl" style="text-align: center;">
+              </div>
+            </div>
+
+            <!-- Card Form (Credit/Debit) -->
+            <div id="cardFormView" class="payment-view">
+              <p class="payment-view-instruction">Enter your card details to process payment securely.</p>
+              
+              <div class="form-group">
+                <label for="cardNumber">Card Number</label>
+                <input type="text" id="cardNumber" placeholder="4111 2222 3333 4444" maxlength="19">
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cardExpiry">Expiry Date</label>
+                  <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+                </div>
+                <div class="form-group">
+                  <label for="cardCvv">CVV Code</label>
+                  <input type="password" id="cardCvv" placeholder="***" maxlength="3">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="cardName">Cardholder Name</label>
+                <input type="text" id="cardName" placeholder="Name on card">
+              </div>
+            </div>
+
+            <!-- Payment Processing State -->
+            <div id="paymentProcessingView" class="payment-view" style="display: none; text-align: center; padding: 2rem 0;">
+              <div class="payment-spinner"></div>
+              <h4>Processing Payment...</h4>
+              <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">Do not close this window or refresh the page.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="payment-modal-footer">
+        <button id="btnCompletePayment" class="btn btn-primary btn-block">Confirm & Pay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Footer loaded via app.js -->
+  <footer></footer>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

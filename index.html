@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudBus - Digital Bus Pass System</title>
+  <meta name="description" content="Manage, book, and renew your bus passes online. Cloud-based secure transit booking.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Dynamic Header loaded via app.js -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo-link">CloudBus</a>
+      <ul class="nav-links">
+        <li class="nav-item active"><a href="index.html">Home</a></li>
+        <li class="nav-item"><a href="login.html">Sign In</a></li>
+        <li class="nav-item"><a href="register.html" class="btn-nav">Sign Up</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1>Cloud-Based <br><span>Bus Pass System</span></h1>
+        <p class="hero-subtitle">
+          Book, manage, and verify your transit passes online. Experience automatic fare calculations, duplicate booking protection, and instant digital ticketing.
+        </p>
+        <div class="hero-buttons">
+          <a href="booking.html" class="btn btn-primary">Book a Pass Now</a>
+          <a href="register.html" class="btn btn-secondary">Create Account</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <!-- Modern SVG Bus Graphic -->
+        <svg class="hero-graphic" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="busGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#06b6d4" />
+              <stop offset="100%" stop-color="#8b5cf6" />
+            </linearGradient>
+            <linearGradient id="wheelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1e293b" />
+              <stop offset="100%" stop-color="#0f172a" />
+            </linearGradient>
+            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="15" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+          </defs>
+          <!-- Background Glow Elements -->
+          <circle cx="250" cy="200" r="120" fill="url(#busGrad)" opacity="0.15" filter="url(#glow)"/>
+          
+          <!-- Road Line -->
+          <line x1="50" y1="310" x2="450" y2="310" stroke="rgba(255,255,255,0.15)" stroke-width="6" stroke-linecap="round"/>
+          <line x1="120" y1="310" x2="380" y2="310" stroke="#06b6d4" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+
+          <!-- Bus Body -->
+          <rect x="100" y="110" width="300" height="150" rx="35" fill="url(#busGrad)"/>
+          <!-- Bus Lower Trim -->
+          <path d="M 100 210 L 400 210 L 400 240 C 400 250, 390 260, 380 260 L 120 260 C 110 260, 100 250, 100 240 Z" fill="rgba(15, 23, 42, 0.4)"/>
+          
+          <!-- Front Windshield -->
+          <path d="M 360 125 L 385 125 C 390 125, 395 130, 395 137 L 395 175 L 360 175 Z" fill="#ffffff" opacity="0.9"/>
+          <!-- Passenger Windows -->
+          <rect x="120" y="125" width="50" height="50" rx="8" fill="#0f172a" opacity="0.8"/>
+          <rect x="180" y="125" width="50" height="50" rx="8" fill="#0f172a" opacity="0.8"/>
+          <rect x="240" y="125" width="50" height="50" rx="8" fill="#0f172a" opacity="0.8"/>
+          <rect x="300" y="125" width="50" height="50" rx="8" fill="#0f172a" opacity="0.8"/>
+
+          <!-- Headlights -->
+          <circle cx="395" cy="235" r="8" fill="#e0f2fe" filter="url(#glow)"/>
+          <path d="M 395 235 L 440 220 L 440 250 Z" fill="#bae6fd" opacity="0.15"/>
+          
+          <!-- Taillight -->
+          <rect x="100" y="225" width="6" height="20" rx="3" fill="#ef4444"/>
+
+          <!-- Wheels -->
+          <circle cx="160" cy="275" r="32" fill="url(#wheelGrad)" stroke="rgba(255,255,255,0.08)" stroke-width="4"/>
+          <circle cx="160" cy="275" r="12" fill="#475569"/>
+          <circle cx="340" cy="275" r="32" fill="url(#wheelGrad)" stroke="rgba(255,255,255,0.08)" stroke-width="4"/>
+          <circle cx="340" cy="275" r="12" fill="#475569"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+      <h2 class="section-title">Designed for Fast & Smart Travel</h2>
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="glass-panel feature-card">
+          <div class="feature-icon-wrapper">
+            <svg class="feature-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+          </div>
+          <h3>Quick Booking</h3>
+          <p>Book your pass in three simple steps. Get immediate access to your digital ticket on any device.</p>
+        </div>
+        <!-- Feature 2 -->
+        <div class="glass-panel feature-card">
+          <div class="feature-icon-wrapper">
+            <svg class="feature-icon" viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+          </div>
+          <h3>Optimized Fares</h3>
+          <p>Real-time calculation with automatically calculated volume discounts for weekly, monthly, and quarterly passes.</p>
+        </div>
+        <!-- Feature 3 -->
+        <div class="glass-panel feature-card">
+          <div class="feature-icon-wrapper">
+            <svg class="feature-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          </div>
+          <h3>Duplicate Block</h3>
+          <p>Smart verification algorithm blocks overlapping active passes to save your money and prevent ticket waste.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="glass-panel cta-section">
+      <h2>Ready to Get Your Digital Ticket?</h2>
+      <p>Join thousands of daily commuters and experience effortless public transit management.</p>
+      <a href="register.html" class="btn btn-primary">Sign Up Free</a>
+    </section>
+  </main>
+
+  <!-- Dynamic Footer loaded via app.js -->
+  <footer></footer>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+</body>
+</html>
